@@ -1,0 +1,6 @@
+{
+  "name": "Vespera Studio",
+  "description": "Curated architectural home objects, lighting, and furniture storefront with PostgreSQL inventory, checkout, order tracking, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
