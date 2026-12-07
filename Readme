@@ -1,1 +1,227 @@
+# E-Commerce Web Application
 
+A full-stack e-commerce storefront for browsing home and lifestyle products, managing a shopping cart, placing orders, tracking deliveries, and administering products and users.
+
+## Features
+
+### Storefront
+- Responsive product catalog
+- Category filtering and product search
+- Product detail view
+- Featured and inactive product handling
+- Persistent shopping cart for authenticated users
+- Guest cart synchronization after sign-in
+- Cash on delivery and card payment options
+- Customer order history
+- Public order tracking with order number and email
+- Inventory validation during checkout
+
+### Administration
+- Create, edit, archive, or delete products
+- Manage product pricing, stock, categories, images, and visibility
+- View and update order statuses
+- Add tracking codes and fulfillment notes
+- View registered users
+- Promote or demote administrator roles
+- Protected administrator routes
+
+## Tech Stack
+
+- **Frontend:** React 19, TypeScript, Tailwind CSS, Motion
+- **Backend:** Node.js, Express
+- **Database:** PostgreSQL with Drizzle ORM
+- **Authentication:** Firebase Authentication
+- **Server Verification:** Firebase Admin SDK
+- **Development Server:** Vite
+- **Runtime Tools:** tsx and TypeScript
+- **Icons:** Lucide React
+- **AI Integration:** Google Gemini SDK
+
+## Project Structure
+
+```text
+.
+├── src/
+│   ├── components/
+│   │   ├── AdminDashboard.tsx
+│   │   ├── CartDrawer.tsx
+│   │   ├── CheckoutView.tsx
+│   │   ├── OrdersView.tsx
+│   │   ├── ProductDetailModal.tsx
+│   │   └── ProductImage.tsx
+│   ├── context/
+│   │   └── AuthContext.tsx
+│   ├── db/
+│   │   ├── drizzle.config.ts
+│   │   ├── index.ts
+│   │   ├── queries.ts
+│   │   ├── schema.ts
+│   │   └── seed-data.ts
+│   ├── lib/
+│   │   ├── firebase.ts
+│   │   ├── firebase-admin.ts
+│   │   └── format.ts
+│   ├── middleware/
+│   │   └── auth.ts
+│   ├── App.tsx
+│   ├── types.ts
+│   └── main.tsx
+├── server.ts
+├── package.json
+├── vite.config.ts
+├── tsconfig.json
+└── .env.example
+```
+
+## Prerequisites
+
+- Node.js 20 or newer
+- Bun or npm
+- PostgreSQL database
+- Firebase project
+- Google Gemini API key, if AI features are enabled
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/sabi42047-debug/E-Commerce-Web-Application.git
+cd E-Commerce-Web-Application
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+## Environment Configuration
+
+Copy the example environment file:
+
+```bash
+cp .env.example .env
+```
+
+Configure the required variables:
+
+```dotenv
+GEMINI_API_KEY="your-gemini-api-key"
+APP_URL="http://localhost:3000"
+ADMIN_EMAIL="admin@example.com"
+DATABASE_URL="postgresql://user:password@localhost:5432/ecommerce"
+PORT=3000
+```
+
+### Firebase Configuration
+
+Configure Firebase credentials for browser authentication and server-side token verification. The application uses:
+
+- Firebase Authentication in `src/lib/firebase.ts`
+- Firebase Admin SDK in `src/lib/firebase-admin.ts`
+- Authentication middleware in `src/middleware/auth.ts`
+
+## Database Setup
+
+Database configuration is managed through Drizzle ORM.
+
+Generate migrations:
+
+```bash
+npx drizzle-kit generate
+```
+
+Apply migrations:
+
+```bash
+npx drizzle-kit migrate
+```
+
+You can then start the application. Seed data and database operations are implemented in:
+
+- `src/db/schema.ts`
+- `src/db/seed-data.ts`
+- `src/db/queries.ts`
+
+## Running the Project
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The application will be available at:
+
+```text
+http://localhost:3000
+```
+
+The Express server mounts Vite middleware in development mode.
+
+## Production Build
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+Start the production server:
+
+```bash
+NODE_ENV=production npm start
+```
+
+The Express server serves the generated `dist` directory and falls back to `index.html` for client-side routes.
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the Express and Vite development server |
+| `npm start` | Start the application server |
+| `npm run build` | Build the frontend with Vite |
+| `npm run preview` | Preview the Vite production build |
+| `npm run lint` | Run TypeScript type checking |
+| `npm run clean` | Remove build output and compiled server files |
+
+## API Overview
+
+### Public Endpoints
+
+- `GET /api/health`
+- `GET /api/products`
+- `GET /api/products/:id`
+- `GET /api/orders/track`
+
+### Authenticated Endpoints
+
+- `GET /api/auth/me`
+- `GET /api/cart`
+- `PUT /api/cart/items`
+- `POST /api/cart/sync`
+- `POST /api/orders`
+- `GET /api/orders/mine`
+
+### Administrator Endpoints
+
+- Product listing, creation, editing, and deletion
+- Order listing and status updates
+- User listing and role updates
+- All admin endpoints require authentication and an administrator role
+
+## Admin Access
+
+Set `ADMIN_EMAIL` to an email address that should receive the administrator role when that user first signs in.
+
+For role changes, administrators can use the protected admin dashboard or the administrator API endpoints.
+
+## Security
+
+- Firebase ID tokens are verified before protected server requests
+- Database roles determine whether a user can access administrator operations
+- Server-side input validation is used for products, carts, checkout fields, order statuses, and roles
+- Administrators cannot revoke their own role
+- Active products and inventory levels are checked during catalog and checkout operations
